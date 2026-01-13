@@ -1,0 +1,24 @@
+services:
+  server:
+    build: ./server
+    container_name: express-server
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+    networks:
+      - fullstack-net
+
+  client:
+    build: ./client
+    container_name: react-client
+    ports:
+      - "5174:3000"
+    restart: unless-stopped
+    depends_on:
+      - server
+    networks:
+      - fullstack-net
+
+networks:
+  fullstack-net:
+    driver: bridge
