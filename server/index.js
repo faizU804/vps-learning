@@ -14,7 +14,7 @@ app.use(cors(
             "http://localhost:5173",
             "http://localhost:5174",
             "http://localhost:3000",
-
+            // add production url for ip here as well
             // add production domains here as well or url which you have then they allow to access your server api 
         ],
         credentials : true,
